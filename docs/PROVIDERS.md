@@ -134,6 +134,22 @@ whose message says `Provider "<id>" is not enabled or configured.` comes from th
 gateway, not UberLLM: enable or configure the provider. Any other `404` means the
 model id is not on the list.
 
+### Example: a multi-model gateway (WorldRouter)
+
+[WorldRouter](https://router.worldclaw.ai) is a gateway with one API key for Claude,
+GPT, DeepSeek, GLM and other models. It exposes an Anthropic-compatible endpoint
+(`/v1/messages`), so it works as a custom Anthropic-compatible provider without
+translation.
+
+| Field | Value |
+|---|---|
+| Base URL | `https://inference-api.worldrouter.ai/v1` |
+| API key | A WorldRouter key from [router.worldclaw.ai](https://router.worldclaw.ai) |
+
+**Test Connection** reads the model list from `/v1/models`. Model ids are bare, for
+example `claude-opus-5-5:value-lite` or `claude-haiku-5-5:value-lite`; the
+`:value-lite` suffix selects one of WorldRouter's pricing routes for the same model.
+
 Uploaded logos are stored locally in
 `~/.config/claude-code-provider-gateway/provider-logos/` (or the Windows
 `%APPDATA%` equivalent). API keys are stored in `secrets.enc.json`, not
