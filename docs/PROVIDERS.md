@@ -113,25 +113,27 @@ example `openai/gpt-5.5` or `vertex/claude-sonnet-4-6`, to reach other providers
 configured in Bifrost. If Bifrost returns `403`, the virtual key does not allow
 that provider or model.
 
-### Example: a hosted marketplace (UberLLM)
+<a id="example-a-hosted-marketplace-uberllm"></a>
 
-[UberLLM](https://uberllm.dev) is a hosted marketplace for model API calls. It does
+### Example: a hosted marketplace (MartLLM)
+
+[MartLLM](https://martllm.com?ref=agent:ccpg) (formerly UberLLM) is a hosted marketplace for model API calls. It does
 not run models itself: each request is sent to a third-party seller's provider that
 serves the requested model. It exposes an Anthropic-compatible endpoint, so it works
 as a custom Anthropic-compatible provider without translation.
 
 | Field | Value |
 |---|---|
-| Base URL | `https://api.uberllm.dev/v1` |
-| API key | An UberLLM key (`ull_...`) from the dashboard |
+| Base URL | `https://api.martllm.com/v1` |
+| API key | A MartLLM key (`ull_...`) from the dashboard |
 
 **Test Connection** reads the model list from `/v1/models`. Model ids use the
 `vendor/model` form, for example `moonshotai/kimi-k3.1-pro`, `z-ai/glm-5.3` or
-`deepseek/deepseek-v4.1-flash`. Accounts are prepaid, so a `402` from UberLLM means
+`deepseek/deepseek-v4.1-flash`. Accounts are prepaid, so a `402` from MartLLM means
 the balance or the key's spend limit cannot cover the request. The gateway answers
 the client with `500` for that error, and the request log shows `HTTP 402`. A `404`
 whose message says `Provider "<id>" is not enabled or configured.` comes from the
-gateway, not UberLLM: enable or configure the provider. Any other `404` means the
+gateway, not MartLLM: enable or configure the provider. Any other `404` means the
 model id is not on the list.
 
 Uploaded logos are stored locally in
